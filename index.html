@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112e38">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuickDeal">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="QuickDeal Pro 6.1 — fresh produce procurement calculator: landed cost and required selling price in seconds.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=6.1.1">
+  <title>QuickDeal Pro 6.1</title>
+  <meta name="claude:search" content="QuickDeal Pro 6.1 is a mobile-first procurement calculator for fresh produce imports. Enter a supplier price, Incoterm, currency and target margin to see landed cost per box and the required selling price, or work backwards to a maximum purchase price. Navy and emerald app styling with tabs for Quote, Loading, Costs and Settings; installable as a phone web app.">
+  <script>
+    (function () {
+      var root = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply() { var t = root.getAttribute('data-theme'); root.classList.toggle('dark', t === 'dark' || (t !== 'light' && !!(mq && mq.matches))); }
+      apply();
+      if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+      if (window.MutationObserver) new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+  </script>
+</head>
+<body>
+  <main id="app" aria-live="off"><noscript>QuickDeal needs JavaScript.</noscript></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="help" aria-labelledby="help-title"><div class="help-body" id="help-title"></div><button type="button" class="close primary full" data-action="close-help">Cerrar</button></dialog>
+  <dialog id="confirm" aria-describedby="confirm-msg"><p class="msg" id="confirm-msg"></p><div class="row dlg-actions"><button type="button" data-answer="no">Cancelar</button><button type="button" class="primary" data-answer="yes">Aceptar</button></div></dialog>
+  <script src="engine.js?v=6.1.1"></script>
+  <script src="app.js?v=6.1.1"></script>
+</body>
+</html>
